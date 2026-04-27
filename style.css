@@ -1,0 +1,1577 @@
+:root {
+  --bg:
+    radial-gradient(
+      circle at top left,
+      rgba(90, 182, 255, 0.14),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #08121f 0%, #121b2b 100%);
+  --panel: #111b2f;
+  --accent: #5ab6ff;
+  --accent-soft: rgba(90, 182, 255, 0.14);
+  --text: #eef4ff;
+  --muted: #a9b7d0;
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+}
+
+body.light-mode {
+  --bg:
+    radial-gradient(
+      circle at top left,
+      rgba(43, 121, 229, 0.14),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #f7fbff 0%, #edf4fb 100%);
+  --panel: #ffffff;
+  --accent: #2b79e5;
+  --accent-soft: rgba(43, 121, 229, 0.14);
+  --text: #1f324b;
+  --muted: #5f6d7a;
+  --shadow: 0 28px 80px rgba(43, 121, 229, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem clamp(1rem, 4vw, 4rem);
+  background: rgba(17, 27, 47, 0.92);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+body.light-mode header.header {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.doctor-name {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem clamp(1rem, 4vw, 4rem);
+}
+
+nav a,
+nav button {
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 0.97rem;
+}
+
+nav a:hover,
+nav a:focus,
+nav button:hover,
+nav button:focus {
+  background: rgba(90, 182, 255, 0.14);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+section {
+  padding: 6rem clamp(1rem, 4vw, 6rem);
+}
+
+.section-title {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  margin: 0 auto 1rem;
+  max-width: 16rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 0.35rem;
+  margin: 1rem auto 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* ── HOME ── */
+.home {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 3rem;
+  margin: 0 clamp(1rem, 4vw, 4rem);
+  padding: 3rem;
+  border-radius: 36px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.home-text {
+  max-width: 40rem;
+}
+
+.home-text h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--accent);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.home-text h2 {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.5rem;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.home-text p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.85;
+  margin: 0 0 2rem;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+button,
+.book-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: none;
+  border-radius: 999px;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--accent), #1a5fd0);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  box-shadow: 0 16px 38px rgba(43, 121, 229, 0.18);
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 1rem;
+}
+
+button:hover,
+.book-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 45px rgba(43, 121, 229, 0.24);
+}
+
+/* ── DOCTOR PHOTO ── */
+.home-image {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.doctor-photo-wrapper {
+  position: relative;
+  width: 360px;
+  height: 420px;
+}
+
+.doctor-photo-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, var(--accent), #1a5fd0, var(--accent));
+  background-size: 200% 200%;
+  animation: gradShift 4s ease infinite;
+  z-index: 0;
+}
+
+@keyframes gradShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.doctor-photo-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.doctor-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 28px;
+  animation: float 8s ease-in-out infinite;
+  display: block;
+  filter: brightness(1.05) contrast(1.02);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* badge on photo */
+.photo-badge {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent), #1a5fd0);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(43, 121, 229, 0.35);
+  z-index: 10;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+/* ── ABOUT ── */
+.about-box,
+.service-card,
+.contact-card,
+.map-box {
+  background: var(--panel);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.about-box {
+  padding: 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.about-box h3 {
+  margin: 1.8rem 0 0.8rem;
+  font-size: 1.4rem;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.about-box h3:first-child {
+  margin-top: 0;
+}
+
+.about-box p {
+  margin: 1rem 0;
+  color: var(--muted);
+  line-height: 1.8;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.about-box strong {
+  color: var(--accent);
+}
+
+.about-box ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  color: var(--muted);
+}
+
+.about-box li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-family: "Tiro Devanagari Hindi", serif;
+  line-height: 1.6;
+}
+
+.about-box li::before {
+  content: "✦";
+  color: var(--accent);
+  font-size: 0.7rem;
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.highlight {
+  padding: 2rem;
+  border-radius: 28px;
+  background: linear-gradient(
+    180deg,
+    var(--accent-soft),
+    rgba(255, 255, 255, 0.02)
+  );
+  text-align: center;
+}
+
+.highlight h4 {
+  margin: 0 0 0.65rem;
+  font-size: 2.2rem;
+  color: var(--accent);
+}
+
+.highlight p {
+  margin: 0;
+  color: var(--muted);
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 0.95rem;
+}
+
+/* ── SERVICES ── */
+#services .services-grid,
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  padding: 2.2rem;
+  min-height: 220px;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(43, 121, 229, 0.14);
+}
+
+.service-card h3 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.service-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: transparent;
+}
+
+.contact-card {
+  padding: 2rem;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.contact-card h3 {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.contact-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.contact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(43, 121, 229, 0.12);
+}
+
+/* ── MAP ── */
+#map .map-box {
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  width: 100%;
+}
+.map-box iframe {
+  width: 100% !important;
+  height: 450px !important;
+  display: block !important;
+  border: 0 !important;
+  border-radius: 28px;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem clamp(1rem, 4vw, 4rem);
+  text-align: center;
+  color: #5e6a80;
+}
+footer p {
+  margin: 0;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 980px) {
+  .home {
+    grid-template-columns: 1fr;
+    padding: 2.5rem;
+  }
+  .home-image {
+    order: -1;
+  }
+  .doctor-photo-wrapper {
+    width: 280px;
+    height: 320px;
+  }
+}
+
+@media (max-width: 720px) {
+  header.header,
+  nav {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+  nav {
+    gap: 0.75rem;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── HAMBURGER ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  background: var(--accent-soft);
+  border: 1.5px solid rgba(90, 182, 255, 0.25);
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s;
+  position: fixed;
+  top: 1rem;
+  right: 1.2rem;
+  z-index: 200;
+}
+.hamburger:hover {
+  background: rgba(90, 182, 255, 0.22);
+}
+.ham-line {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+.hamburger.open .ham-line:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.hamburger.open .ham-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.open .ham-line:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ── MOBILE DRAWER ── */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(80vw, 300px);
+  height: 100vh;
+  background: var(--panel);
+  z-index: 190;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -12px 0 48px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 5rem 2rem 2rem;
+  gap: 0.25rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.drawer-link {
+  display: block;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+  border: none;
+  background: transparent;
+}
+.drawer-link:hover,
+.drawer-link.active-link {
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateX(6px);
+}
+
+#theme-toggle-mobile {
+  margin-top: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(90, 182, 255, 0.25);
+  background: transparent;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.25s;
+  box-shadow: none;
+}
+#theme-toggle-mobile:hover {
+  background: var(--accent-soft);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── OVERLAY ── */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 180;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+  backdrop-filter: blur(2px);
+}
+.drawer-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── ACTIVE NAV LINK ── */
+.active-link {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+/* ── SCROLL TO TOP ── */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #1a5fd0);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  z-index: 150;
+  box-shadow: 0 8px 24px rgba(43, 121, 229, 0.35);
+  padding: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+  pointer-events: none;
+}
+.scroll-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+.scroll-top:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(43, 121, 229, 0.5);
+}
+
+/* ── MOBILE BREAKPOINTS ── */
+@media (max-width: 768px) {
+  #desktop-nav {
+    display: none !important;
+  }
+  .hamburger {
+    display: flex;
+  }
+
+  header.header {
+    padding: 0.9rem 1.2rem;
+    padding-right: 4rem;
+  }
+
+  .home {
+    grid-template-columns: 1fr !important;
+    padding: 2rem 1.5rem 2.5rem;
+    margin: 0 1rem;
+    gap: 2rem;
+    border-radius: 24px;
+    text-align: center;
+  }
+  .home-image {
+    order: -1;
+  }
+  .doctor-photo-wrapper {
+    width: 220px;
+    height: 260px;
+    margin: 0 auto;
+  }
+
+  .home-text h1 {
+    font-size: 1.8rem;
+  }
+  .home-text h2 {
+    font-size: 1.15rem;
+  }
+  .home-text p {
+    font-size: 0.93rem;
+  }
+
+  section {
+    padding: 3.5rem 1.2rem;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    max-width: 100%;
+  }
+
+  .about-box {
+    padding: 1.8rem 1.4rem;
+  }
+  .about-highlights {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+  .highlight {
+    padding: 1.4rem;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .contact-container {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .map-box iframe {
+    height: 260px !important;
+    min-height: 260px;
+  }
+
+  footer p {
+    font-size: 0.82rem;
+  }
+
+  .scroll-top {
+    bottom: 1.2rem;
+    right: 1.2rem;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-container {
+    grid-template-columns: 1fr !important;
+  }
+  .home {
+    margin: 0 0.5rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .hamburger {
+    display: none !important;
+  }
+  .mobile-drawer,
+  .drawer-overlay {
+    display: none !important;
+  }
+}
+
+:root {
+  --bg:
+    radial-gradient(
+      circle at top left,
+      rgba(90, 182, 255, 0.14),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #08121f 0%, #121b2b 100%);
+  --panel: #111b2f;
+  --accent: #5ab6ff;
+  --accent-soft: rgba(90, 182, 255, 0.14);
+  --text: #eef4ff;
+  --muted: #a9b7d0;
+  --shadow: 0 28px 80px rgba(0, 0, 0, 0.22);
+}
+
+body.light-mode {
+  --bg:
+    radial-gradient(
+      circle at top left,
+      rgba(43, 121, 229, 0.14),
+      transparent 24%
+    ),
+    linear-gradient(180deg, #f7fbff 0%, #edf4fb 100%);
+  --panel: #ffffff;
+  --accent: #2b79e5;
+  --accent-soft: rgba(43, 121, 229, 0.14);
+  --text: #1f324b;
+  --muted: #5f6d7a;
+  --shadow: 0 28px 80px rgba(43, 121, 229, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+header.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem clamp(1rem, 4vw, 4rem);
+  background: rgba(17, 27, 47, 0.92);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+}
+
+body.light-mode header.header {
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.doctor-name {
+  font-size: 0.95rem;
+  color: var(--muted);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem clamp(1rem, 4vw, 4rem);
+}
+
+nav a,
+nav button {
+  padding: 0.8rem 1.2rem;
+  border-radius: 999px;
+  color: var(--text);
+  font-weight: 500;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease;
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 0.97rem;
+}
+
+nav a:hover,
+nav a:focus,
+nav button:hover,
+nav button:focus {
+  background: rgba(90, 182, 255, 0.14);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+section {
+  padding: 6rem clamp(1rem, 4vw, 6rem);
+}
+
+.section-title {
+  font-size: clamp(2rem, 3vw, 2.8rem);
+  margin: 0 auto 1rem;
+  max-width: 16rem;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.section-title::after {
+  content: "";
+  display: block;
+  width: 4rem;
+  height: 0.35rem;
+  margin: 1rem auto 0;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+/* ── HOME ── */
+.home {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 3rem;
+  margin: 0 clamp(1rem, 4vw, 4rem);
+  padding: 3rem;
+  border-radius: 36px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+}
+
+.home-text {
+  max-width: 40rem;
+}
+
+.home-text h1 {
+  margin: 0;
+  font-size: clamp(2rem, 3.5vw, 3.2rem);
+  line-height: 1.1;
+  color: var(--accent);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.home-text h2 {
+  margin: 1rem 0 1.5rem;
+  font-size: 1.5rem;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.home-text p {
+  font-size: 1rem;
+  color: var(--muted);
+  line-height: 1.85;
+  margin: 0 0 2rem;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+button,
+.book-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  border: none;
+  border-radius: 999px;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--accent), #1a5fd0);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+  box-shadow: 0 16px 38px rgba(43, 121, 229, 0.18);
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 1rem;
+}
+
+button:hover,
+.book-button:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 45px rgba(43, 121, 229, 0.24);
+}
+
+/* ── DOCTOR PHOTO ── */
+.home-image {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.doctor-photo-wrapper {
+  position: relative;
+  width: 360px;
+  height: 420px;
+}
+
+.doctor-photo-wrapper::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 32px;
+  background: linear-gradient(135deg, var(--accent), #1a5fd0, var(--accent));
+  background-size: 200% 200%;
+  animation: gradShift 4s ease infinite;
+  z-index: 0;
+}
+
+@keyframes gradShift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.doctor-photo-inner {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.doctor-photo-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  border-radius: 28px;
+  animation: float 8s ease-in-out infinite;
+  display: block;
+  filter: brightness(1.05) contrast(1.02);
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+/* badge on photo */
+.photo-badge {
+  position: absolute;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent), #1a5fd0);
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.5rem 1.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(43, 121, 229, 0.35);
+  z-index: 10;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+/* ── ABOUT ── */
+.about-box,
+.service-card,
+.contact-card,
+.map-box {
+  background: var(--panel);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.about-box {
+  padding: 3rem;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+.about-box h3 {
+  margin: 1.8rem 0 0.8rem;
+  font-size: 1.4rem;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.about-box h3:first-child {
+  margin-top: 0;
+}
+
+.about-box p {
+  margin: 1rem 0;
+  color: var(--muted);
+  line-height: 1.8;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.about-box strong {
+  color: var(--accent);
+}
+
+.about-box ul {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  color: var(--muted);
+}
+
+.about-box li {
+  padding: 0.6rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-family: "Tiro Devanagari Hindi", serif;
+  line-height: 1.6;
+}
+
+.about-box li::before {
+  content: "✦";
+  color: var(--accent);
+  font-size: 0.7rem;
+  margin-top: 0.35rem;
+  flex-shrink: 0;
+}
+
+.about-highlights {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  margin-top: 2.5rem;
+}
+
+.highlight {
+  padding: 2rem;
+  border-radius: 28px;
+  background: linear-gradient(
+    180deg,
+    var(--accent-soft),
+    rgba(255, 255, 255, 0.02)
+  );
+  text-align: center;
+}
+
+.highlight h4 {
+  margin: 0 0 0.65rem;
+  font-size: 2.2rem;
+  color: var(--accent);
+}
+
+.highlight p {
+  margin: 0;
+  color: var(--muted);
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 0.95rem;
+}
+
+/* ── SERVICES ── */
+#services .services-grid,
+.contact-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.service-card {
+  padding: 2.2rem;
+  min-height: 220px;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(43, 121, 229, 0.14);
+}
+
+.service-card h3 {
+  margin: 0 0 1rem;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.service-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+/* ── CONTACT ── */
+#contact {
+  background: transparent;
+}
+
+.contact-card {
+  padding: 2rem;
+  transition:
+    transform 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.contact-card h3 {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.contact-card p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.75;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+.contact-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 24px 60px rgba(43, 121, 229, 0.12);
+}
+
+/* ── MAP ── */
+#map .map-box {
+  overflow: hidden;
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  width: 100%;
+}
+.map-box iframe {
+  width: 100% !important;
+  height: 450px !important;
+  display: block !important;
+  border: 0 !important;
+  border-radius: 28px;
+}
+
+/* ── FOOTER ── */
+footer {
+  padding: 2rem clamp(1rem, 4vw, 4rem);
+  text-align: center;
+  color: #5e6a80;
+}
+footer p {
+  margin: 0;
+  font-family: "Tiro Devanagari Hindi", serif;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 980px) {
+  .home {
+    grid-template-columns: 1fr;
+    padding: 2.5rem;
+  }
+  .home-image {
+    order: -1;
+  }
+  .doctor-photo-wrapper {
+    width: 280px;
+    height: 320px;
+  }
+}
+
+@media (max-width: 720px) {
+  header.header,
+  nav {
+    padding-left: 1.2rem;
+    padding-right: 1.2rem;
+  }
+  nav {
+    gap: 0.75rem;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  .about-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── HAMBURGER ── */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  background: var(--accent-soft);
+  border: 1.5px solid rgba(90, 182, 255, 0.25);
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0;
+  transition: background 0.3s;
+  position: fixed;
+  top: 1rem;
+  right: 1.2rem;
+  z-index: 200;
+}
+.hamburger:hover {
+  background: rgba(90, 182, 255, 0.22);
+}
+.ham-line {
+  display: block;
+  width: 22px;
+  height: 2.5px;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transform-origin: center;
+}
+.hamburger.open .ham-line:nth-child(1) {
+  transform: translateY(7.5px) rotate(45deg);
+}
+.hamburger.open .ham-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+.hamburger.open .ham-line:nth-child(3) {
+  transform: translateY(-7.5px) rotate(-45deg);
+}
+
+/* ── MOBILE DRAWER ── */
+.mobile-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: min(80vw, 300px);
+  height: 100vh;
+  background: var(--panel);
+  z-index: 190;
+  transform: translateX(100%);
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: -12px 0 48px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+}
+.mobile-drawer.open {
+  transform: translateX(0);
+}
+
+.drawer-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 5rem 2rem 2rem;
+  gap: 0.25rem;
+  overflow-y: auto;
+  flex: 1;
+}
+
+.drawer-link {
+  display: block;
+  padding: 1rem 1.2rem;
+  border-radius: 14px;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 1.1rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.25s,
+    color 0.25s,
+    transform 0.25s;
+  border: none;
+  background: transparent;
+}
+.drawer-link:hover,
+.drawer-link.active-link {
+  background: var(--accent-soft);
+  color: var(--accent);
+  transform: translateX(6px);
+}
+
+#theme-toggle-mobile {
+  margin-top: 1rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 14px;
+  border: 1.5px solid rgba(90, 182, 255, 0.25);
+  background: transparent;
+  color: var(--text);
+  font-family: "Tiro Devanagari Hindi", serif;
+  font-size: 1rem;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.25s;
+  box-shadow: none;
+}
+#theme-toggle-mobile:hover {
+  background: var(--accent-soft);
+  transform: none;
+  box-shadow: none;
+}
+
+/* ── OVERLAY ── */
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 180;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s;
+  backdrop-filter: blur(2px);
+}
+.drawer-overlay.show {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ── ACTIVE NAV LINK ── */
+.active-link {
+  background: var(--accent-soft) !important;
+  color: var(--accent) !important;
+}
+
+/* ── SCROLL TO TOP ── */
+.scroll-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #1a5fd0);
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+  z-index: 150;
+  box-shadow: 0 8px 24px rgba(43, 121, 229, 0.35);
+  padding: 0;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.35s,
+    transform 0.35s;
+  pointer-events: none;
+}
+.scroll-top.visible {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+.scroll-top:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 32px rgba(43, 121, 229, 0.5);
+}
+
+/* ── MOBILE BREAKPOINTS ── */
+@media (max-width: 768px) {
+  #desktop-nav {
+    display: none !important;
+  }
+  .hamburger {
+    display: flex;
+  }
+
+  header.header {
+    padding: 0.9rem 1.2rem;
+    padding-right: 4rem;
+  }
+
+  .home {
+    grid-template-columns: 1fr !important;
+    padding: 2rem 1.5rem 2.5rem;
+    margin: 0 1rem;
+    gap: 2rem;
+    border-radius: 24px;
+    text-align: center;
+  }
+  .home-image {
+    order: -1;
+  }
+  .doctor-photo-wrapper {
+    width: 220px;
+    height: 260px;
+    margin: 0 auto;
+  }
+
+  .home-text h1 {
+    font-size: 1.8rem;
+  }
+  .home-text h2 {
+    font-size: 1.15rem;
+  }
+  .home-text p {
+    font-size: 0.93rem;
+  }
+
+  section {
+    padding: 3.5rem 1.2rem;
+  }
+  .section-title {
+    font-size: 1.6rem;
+    max-width: 100%;
+  }
+
+  .about-box {
+    padding: 1.8rem 1.4rem;
+  }
+  .about-highlights {
+    grid-template-columns: 1fr !important;
+    gap: 1rem;
+  }
+  .highlight {
+    padding: 1.4rem;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .contact-container {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  .map-box iframe {
+    height: 260px !important;
+    min-height: 260px;
+  }
+
+  footer p {
+    font-size: 0.82rem;
+  }
+
+  .scroll-top {
+    bottom: 1.2rem;
+    right: 1.2rem;
+    width: 42px;
+    height: 42px;
+    font-size: 1.1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-container {
+    grid-template-columns: 1fr !important;
+  }
+  .home {
+    margin: 0 0.5rem;
+  }
+}
+
+@media (min-width: 769px) {
+  .hamburger {
+    display: none !important;
+  }
+  .mobile-drawer,
+  .drawer-overlay {
+    display: none !important;
+  }
+}
